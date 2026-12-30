@@ -1,0 +1,5437 @@
+[
+  {
+    "method": "GET",
+    "path": "/admin/accounts/",
+    "area": "managers",
+    "description": "Browse customer, staff and rider accounts in a single directory.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "is_active",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "role",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "ADMIN",
+          "CUSTOMER",
+          "MANAGER",
+          "RIDER"
+        ]
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/admin/admins/",
+    "area": "managers",
+    "description": "",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "is_active",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "is_email_verified",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/admins/",
+    "area": "managers",
+    "description": "Add another administrator (superuser only).",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "email",
+        "source": "body",
+        "required": true,
+        "type": "email"
+      },
+      {
+        "name": "password",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "full_name",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/admin/admins/{id}/",
+    "area": "managers",
+    "description": "",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/admin/admins/{id}/",
+    "area": "managers",
+    "description": "Update name or phone.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "full_name",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/admins/{id}/activate/",
+    "area": "managers",
+    "description": "Re-enable an account.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/admins/{id}/deactivate/",
+    "area": "managers",
+    "description": "Disable an account and end its sessions.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/admin/customers/",
+    "area": "managers",
+    "description": "",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "is_active",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "is_email_verified",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/admin/customers/{id}/",
+    "area": "managers",
+    "description": "",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/admin/customers/{id}/",
+    "area": "managers",
+    "description": "Update name or phone.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "full_name",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/customers/{id}/activate/",
+    "area": "managers",
+    "description": "Re-enable an account.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/admin/customers/{id}/activity/",
+    "area": "managers",
+    "description": "Orders by status, complaints and recent actions of one customer.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/customers/{id}/deactivate/",
+    "area": "managers",
+    "description": "Disable an account and end its sessions.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/admin/managers/",
+    "area": "managers",
+    "description": "",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "is_active",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "is_email_verified",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/managers/",
+    "area": "managers",
+    "description": "Create a manager. Omitting `permissions` grants the default operational set.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "email",
+        "source": "body",
+        "required": true,
+        "type": "email"
+      },
+      {
+        "name": "password",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "full_name",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "employee_code",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "permissions",
+        "source": "body",
+        "required": false,
+        "type": "array",
+        "itemType": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/admin/managers/{id}/",
+    "area": "managers",
+    "description": "",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/admin/managers/{id}/",
+    "area": "managers",
+    "description": "Update name or phone.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "full_name",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/managers/{id}/activate/",
+    "area": "managers",
+    "description": "Re-enable an account.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/managers/{id}/deactivate/",
+    "area": "managers",
+    "description": "Disable an account and end its sessions.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "PUT",
+    "path": "/admin/managers/{id}/permissions/",
+    "area": "managers",
+    "description": "Replace a manager's permission set.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "permissions",
+        "source": "body",
+        "required": true,
+        "type": "array",
+        "itemType": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/notifications/send/",
+    "area": "announcements",
+    "description": "Admin: send a direct notification to chosen users.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "recipient_ids",
+        "source": "body",
+        "required": true,
+        "type": "array",
+        "itemType": "integer"
+      },
+      {
+        "name": "title",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "message",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "notification_type",
+        "source": "body",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "ORDER_PLACED",
+          "ORDER_STATUS",
+          "RIDER_ASSIGNMENT",
+          "DELIVERY_FAILED",
+          "PAYMENT",
+          "COMPLAINT",
+          "APPLICATION",
+          "LOW_STOCK",
+          "ANNOUNCEMENT",
+          "MESSAGE"
+        ],
+        "description": "* `ORDER_PLACED` - Order Placed\n* `ORDER_STATUS` - Order Status\n* `RIDER_ASSIGNMENT` - Rider Assignment\n* `DELIVERY_FAILED` - Delivery Failed\n* `PAYMENT` - Payment\n* `COMPLAINT` - Complaint\n* `APPLICATION` - Application\n* `LOW_STOCK` - Low Stock\n* `ANNOUNCEMENT` - Announcement\n* `MESSAGE` - Message"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/admin/rider-applications/",
+    "area": "riders",
+    "description": "Review rider applications (admin only).",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "APPROVED",
+          "DOCUMENTS_REQUIRED",
+          "PENDING",
+          "REJECTED",
+          "SUSPENDED",
+          "UNDER_REVIEW"
+        ]
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/admin/rider-applications/{id}/",
+    "area": "riders",
+    "description": "Review rider applications (admin only).",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/rider-applications/{id}/approve/",
+    "area": "riders",
+    "description": "Approve (identity must be verified).",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/admin/rider-applications/{id}/identity/",
+    "area": "riders",
+    "description": "Full CNIC numbers (every access is audited).",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/rider-applications/{id}/reinstate/",
+    "area": "riders",
+    "description": "Lift a suspension.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/rider-applications/{id}/reject/",
+    "area": "riders",
+    "description": "Reject with a reason.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/rider-applications/{id}/request-documents/",
+    "area": "riders",
+    "description": "Ask the applicant for more documents.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "message",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/rider-applications/{id}/start-review/",
+    "area": "riders",
+    "description": "PENDING -> UNDER_REVIEW.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/rider-applications/{id}/suspend/",
+    "area": "riders",
+    "description": "Suspend an approved rider.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/rider-applications/{id}/verify-identity/",
+    "area": "riders",
+    "description": "Approve or reject the CNIC.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "approve",
+        "source": "body",
+        "required": true,
+        "type": "boolean"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/admin/riders/",
+    "area": "managers",
+    "description": "",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "is_active",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "is_email_verified",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/riders/",
+    "area": "managers",
+    "description": "Create a rider account. The rider still needs to submit an application for approval.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "email",
+        "source": "body",
+        "required": true,
+        "type": "email"
+      },
+      {
+        "name": "password",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "full_name",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/admin/riders/{id}/",
+    "area": "managers",
+    "description": "",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/admin/riders/{id}/",
+    "area": "managers",
+    "description": "Update name or phone.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "full_name",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/riders/{id}/activate/",
+    "area": "managers",
+    "description": "Re-enable an account.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/admin/riders/{id}/deactivate/",
+    "area": "managers",
+    "description": "Disable an account and end its sessions.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/announcements/",
+    "area": "announcements",
+    "description": "Everyone sees announcements addressed to them; admins and permitted managers publish.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "audience",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "ALL",
+          "CUSTOMERS",
+          "MANAGERS",
+          "RIDERS"
+        ]
+      },
+      {
+        "name": "is_active",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/announcements/",
+    "area": "announcements",
+    "description": "Everyone sees announcements addressed to them; admins and permitted managers publish.",
+    "role": "ADMIN, or MANAGER with 'manage_announcements'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "title",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "body",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "audience",
+        "source": "body",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "ALL",
+          "CUSTOMERS",
+          "RIDERS",
+          "MANAGERS"
+        ],
+        "description": "* `ALL` - All\n* `CUSTOMERS` - Customers\n* `RIDERS` - Riders\n* `MANAGERS` - Managers"
+      },
+      {
+        "name": "publish_at",
+        "source": "body",
+        "required": false,
+        "type": "date-time"
+      },
+      {
+        "name": "expires_at",
+        "source": "body",
+        "required": false,
+        "type": "date-time"
+      },
+      {
+        "name": "is_active",
+        "source": "body",
+        "required": false,
+        "type": "boolean"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/announcements/{id}/",
+    "area": "announcements",
+    "description": "Everyone sees announcements addressed to them; admins and permitted managers publish.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/announcements/{id}/",
+    "area": "announcements",
+    "description": "Everyone sees announcements addressed to them; admins and permitted managers publish.",
+    "role": "ADMIN, or MANAGER with 'manage_announcements'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "title",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "body",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "audience",
+        "source": "body",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "ALL",
+          "CUSTOMERS",
+          "RIDERS",
+          "MANAGERS"
+        ],
+        "description": "* `ALL` - All\n* `CUSTOMERS` - Customers\n* `RIDERS` - Riders\n* `MANAGERS` - Managers"
+      },
+      {
+        "name": "publish_at",
+        "source": "body",
+        "required": false,
+        "type": "date-time"
+      },
+      {
+        "name": "expires_at",
+        "source": "body",
+        "required": false,
+        "type": "date-time"
+      },
+      {
+        "name": "is_active",
+        "source": "body",
+        "required": false,
+        "type": "boolean"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/announcements/{id}/",
+    "area": "announcements",
+    "description": "Everyone sees announcements addressed to them; admins and permitted managers publish.",
+    "role": "ADMIN, or MANAGER with 'manage_announcements'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/audit-logs/",
+    "area": "audit",
+    "description": "List audit entries (filter by actor, action, object).",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "action",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "actor",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "object_id",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "object_type",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/auth/csrf/",
+    "area": "accounts",
+    "description": "Set the CSRF cookie and return the token to send as X-CSRFToken.",
+    "role": "Public",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/deactivate/",
+    "area": "accounts",
+    "description": "Deactivate your own account (password required). History is retained.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "password",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/email/resend/",
+    "area": "accounts",
+    "description": "Send a new email verification link.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/email/verify/",
+    "area": "accounts",
+    "description": "Confirm an email address with the emailed token.",
+    "role": "Public",
+    "upload": false,
+    "fields": [
+      {
+        "name": "uid",
+        "source": "body",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "token",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login/",
+    "area": "accounts",
+    "description": "Log in; sets the HttpOnly session cookie and rotates the CSRF token.",
+    "role": "Public",
+    "upload": false,
+    "fields": [
+      {
+        "name": "email",
+        "source": "body",
+        "required": true,
+        "type": "email"
+      },
+      {
+        "name": "password",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/logout/",
+    "area": "accounts",
+    "description": "End the current session.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/auth/me/",
+    "area": "accounts",
+    "description": "The current user.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/auth/me/",
+    "area": "accounts",
+    "description": "Update your name or phone. A new phone number must be verified again.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "full_name",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/password/change/",
+    "area": "accounts",
+    "description": "Change your password; all other sessions are signed out.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "old_password",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "new_password",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/password/reset/",
+    "area": "accounts",
+    "description": "Email a reset link. Always answers the same way.",
+    "role": "Public",
+    "upload": false,
+    "fields": [
+      {
+        "name": "email",
+        "source": "body",
+        "required": true,
+        "type": "email"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/password/reset/confirm/",
+    "area": "accounts",
+    "description": "Set a new password using the emailed token.",
+    "role": "Public",
+    "upload": false,
+    "fields": [
+      {
+        "name": "uid",
+        "source": "body",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "token",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "new_password",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/phone/send-otp/",
+    "area": "accounts",
+    "description": "Text a 6-digit code to your phone.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/phone/verify/",
+    "area": "accounts",
+    "description": "Verify your phone with the texted code (5 attempts).",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "code",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/register/customer/",
+    "area": "accounts",
+    "description": "Create an account and send the email verification link.",
+    "role": "Public",
+    "upload": false,
+    "fields": [
+      {
+        "name": "email",
+        "source": "body",
+        "required": true,
+        "type": "email"
+      },
+      {
+        "name": "password",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "full_name",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/register/rider/",
+    "area": "accounts",
+    "description": "Create an account and send the email verification link.",
+    "role": "Public",
+    "upload": false,
+    "fields": [
+      {
+        "name": "email",
+        "source": "body",
+        "required": true,
+        "type": "email"
+      },
+      {
+        "name": "password",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "full_name",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/auth/sessions/",
+    "area": "accounts",
+    "description": "Your active logins.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/auth/sessions/{id}/",
+    "area": "accounts",
+    "description": "Sign out one of your sessions.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/catalog/categories/",
+    "area": "products",
+    "description": "Categories. DELETE archives.",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_categories'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "is_active",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/catalog/categories/",
+    "area": "products",
+    "description": "Categories. DELETE archives.",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_categories'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "name",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "name_ur",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "is_active",
+        "source": "body",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "sort_order",
+        "source": "body",
+        "required": false,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/catalog/categories/{id}/",
+    "area": "products",
+    "description": "Categories. DELETE archives.",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_categories'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/catalog/categories/{id}/",
+    "area": "products",
+    "description": "Categories. DELETE archives.",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_categories'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "name",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "name_ur",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "is_active",
+        "source": "body",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "sort_order",
+        "source": "body",
+        "required": false,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/catalog/categories/{id}/",
+    "area": "products",
+    "description": "Categories. DELETE archives.",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_categories'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/catalog/categories/{id}/restore/",
+    "area": "products",
+    "description": "Un-archive a category (still inactive until you activate it).",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_categories'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/catalog/products/",
+    "area": "products",
+    "description": "Products. Public reads show only active items; DELETE archives.",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_products'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "available",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "category",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "is_active",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "is_featured",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "max_price",
+        "source": "query",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "name": "min_price",
+        "source": "query",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "pairing_role",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "DRINK",
+          "SIDE"
+        ]
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "spice_level",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "HOT",
+          "MEDIUM",
+          "MILD"
+        ]
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/catalog/products/",
+    "area": "products",
+    "description": "Products. Public reads show only active items; DELETE archives.",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_products'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "name",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "price",
+        "source": "body",
+        "required": true,
+        "type": "decimal"
+      },
+      {
+        "name": "category",
+        "source": "body",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "name_ur",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "description_ur",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "spice_level",
+        "source": "body",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "MILD",
+          "MEDIUM",
+          "HOT"
+        ],
+        "description": "* `MILD` - Mild\n* `MEDIUM` - Medium\n* `HOT` - Hot"
+      },
+      {
+        "name": "serving_size",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "ingredients",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "allergens",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "pairing_role",
+        "source": "body",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "SIDE",
+          "DRINK"
+        ],
+        "description": "* `SIDE` - Side\n* `DRINK` - Drink"
+      },
+      {
+        "name": "is_featured",
+        "source": "body",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "preparation_minutes",
+        "source": "body",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "is_available",
+        "source": "body",
+        "required": false,
+        "type": "boolean",
+        "description": "Temporarily switch off without hiding"
+      },
+      {
+        "name": "is_active",
+        "source": "body",
+        "required": false,
+        "type": "boolean",
+        "description": "Hidden from customers when false"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/catalog/products/{id}/",
+    "area": "products",
+    "description": "Products. Public reads show only active items; DELETE archives.",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_products'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/catalog/products/{id}/",
+    "area": "products",
+    "description": "Products. Public reads show only active items; DELETE archives.",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_products'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "name",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "price",
+        "source": "body",
+        "required": false,
+        "type": "decimal"
+      },
+      {
+        "name": "category",
+        "source": "body",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "name_ur",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "description_ur",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "spice_level",
+        "source": "body",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "MILD",
+          "MEDIUM",
+          "HOT"
+        ],
+        "description": "* `MILD` - Mild\n* `MEDIUM` - Medium\n* `HOT` - Hot"
+      },
+      {
+        "name": "serving_size",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "ingredients",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "allergens",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "pairing_role",
+        "source": "body",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "SIDE",
+          "DRINK"
+        ],
+        "description": "* `SIDE` - Side\n* `DRINK` - Drink"
+      },
+      {
+        "name": "is_featured",
+        "source": "body",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "preparation_minutes",
+        "source": "body",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "is_available",
+        "source": "body",
+        "required": false,
+        "type": "boolean",
+        "description": "Temporarily switch off without hiding"
+      },
+      {
+        "name": "is_active",
+        "source": "body",
+        "required": false,
+        "type": "boolean",
+        "description": "Hidden from customers when false"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/catalog/products/{id}/",
+    "area": "products",
+    "description": "Products. Public reads show only active items; DELETE archives.",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_products'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/catalog/products/{id}/images/",
+    "area": "products",
+    "description": "Upload a JPEG/PNG/WEBP image (5 MB max; re-encoded on the server).",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_products'",
+    "upload": true,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "image",
+        "source": "body",
+        "required": true,
+        "type": "binary"
+      },
+      {
+        "name": "alt_text",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "is_primary",
+        "source": "body",
+        "required": false,
+        "type": "boolean"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/catalog/products/{id}/images/{image_id}/",
+    "area": "products",
+    "description": "Edit (alt text, primary) or delete a product image.",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_products'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "image_id",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "alt_text",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "is_primary",
+        "source": "body",
+        "required": false,
+        "type": "boolean"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/catalog/products/{id}/images/{image_id}/",
+    "area": "products",
+    "description": "Edit (alt text, primary) or delete a product image.",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_products'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "image_id",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/catalog/products/{id}/restore/",
+    "area": "products",
+    "description": "Un-archive a product (it stays inactive until you activate it).",
+    "role": "Public read; write: ADMIN, or MANAGER with 'manage_products'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/charges/",
+    "area": "orders",
+    "description": "Customer-fault delivery charges. Customers see their own; admins see all and may waive.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "APPLIED",
+          "OUTSTANDING",
+          "PAID",
+          "WAIVED"
+        ]
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/charges/{id}/waive/",
+    "area": "orders",
+    "description": "Forgive an outstanding charge.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/complaints/",
+    "area": "complaints",
+    "description": "Customers: own complaints. Managers: unassigned or assigned to them. Admins: all.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "category",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "FOOD_QUALITY",
+          "INCORRECT_ORDER",
+          "LATE_DELIVERY",
+          "MISSING_ITEMS",
+          "OTHER",
+          "PAYMENT",
+          "RIDER_BEHAVIOUR"
+        ]
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "CLOSED",
+          "OPEN",
+          "REJECTED",
+          "RESOLVED",
+          "UNDER_REVIEW",
+          "WAITING_FOR_CUSTOMER"
+        ]
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/complaints/",
+    "area": "complaints",
+    "description": "Submit a complaint with up to 3 optional images.",
+    "role": "CUSTOMER",
+    "upload": true,
+    "fields": [
+      {
+        "name": "category",
+        "source": "body",
+        "required": true,
+        "type": "string",
+        "choices": [
+          "INCORRECT_ORDER",
+          "MISSING_ITEMS",
+          "FOOD_QUALITY",
+          "LATE_DELIVERY",
+          "RIDER_BEHAVIOUR",
+          "PAYMENT",
+          "OTHER"
+        ],
+        "description": "* `INCORRECT_ORDER` - Incorrect Order\n* `MISSING_ITEMS` - Missing Items\n* `FOOD_QUALITY` - Food Quality\n* `LATE_DELIVERY` - Late Delivery\n* `RIDER_BEHAVIOUR` - Rider Behaviour\n* `PAYMENT` - Payment\n* `OTHER` - Other"
+      },
+      {
+        "name": "description",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "order_number",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "images",
+        "source": "body",
+        "required": false,
+        "type": "array",
+        "itemType": "binary"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/complaints/{id}/",
+    "area": "complaints",
+    "description": "Customers: own complaints. Managers: unassigned or assigned to them. Admins: all.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/complaints/{id}/assign/",
+    "area": "complaints",
+    "description": "Assign to a manager.",
+    "role": "ADMIN, or MANAGER with 'manage_complaints'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "manager_id",
+        "source": "body",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/complaints/{id}/attachments/{attachment_id}/",
+    "area": "complaints",
+    "description": "Download an attachment you are allowed to see.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "attachment_id",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": true
+  },
+  {
+    "method": "POST",
+    "path": "/complaints/{id}/messages/",
+    "area": "complaints",
+    "description": "Reply (staff may mark a note as internal).",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "body",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "is_internal",
+        "source": "body",
+        "required": false,
+        "type": "boolean"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/complaints/{id}/status/",
+    "area": "complaints",
+    "description": "Move through the complaint workflow.",
+    "role": "ADMIN, or MANAGER with 'manage_complaints'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "status",
+        "source": "body",
+        "required": true,
+        "type": "string",
+        "choices": [
+          "OPEN",
+          "UNDER_REVIEW",
+          "WAITING_FOR_CUSTOMER",
+          "RESOLVED",
+          "REJECTED",
+          "CLOSED"
+        ],
+        "description": "* `OPEN` - Open\n* `UNDER_REVIEW` - Under Review\n* `WAITING_FOR_CUSTOMER` - Waiting For Customer\n* `RESOLVED` - Resolved\n* `REJECTED` - Rejected\n* `CLOSED` - Closed"
+      },
+      {
+        "name": "resolution_notes",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/customer/addresses/",
+    "area": "customers",
+    "description": "Your delivery addresses (soft-deleted).",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/customer/addresses/",
+    "area": "customers",
+    "description": "Your delivery addresses (soft-deleted).",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "label",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "recipient_name",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "line1",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "line2",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "city",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "instructions",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "latitude",
+        "source": "body",
+        "required": true,
+        "type": "decimal"
+      },
+      {
+        "name": "longitude",
+        "source": "body",
+        "required": true,
+        "type": "decimal"
+      },
+      {
+        "name": "is_default",
+        "source": "body",
+        "required": false,
+        "type": "boolean"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/customer/addresses/{id}/",
+    "area": "customers",
+    "description": "Your delivery addresses (soft-deleted).",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/customer/addresses/{id}/",
+    "area": "customers",
+    "description": "Your delivery addresses (soft-deleted).",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "label",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "recipient_name",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "line1",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "line2",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "city",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "instructions",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "latitude",
+        "source": "body",
+        "required": false,
+        "type": "decimal"
+      },
+      {
+        "name": "longitude",
+        "source": "body",
+        "required": false,
+        "type": "decimal"
+      },
+      {
+        "name": "is_default",
+        "source": "body",
+        "required": false,
+        "type": "boolean"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/customer/addresses/{id}/",
+    "area": "customers",
+    "description": "Your delivery addresses (soft-deleted).",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/customer/cart/",
+    "area": "carts",
+    "description": "Your cart with live prices, fees and problems.",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/customer/cart/",
+    "area": "carts",
+    "description": "Empty the cart.",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/customer/cart/items/",
+    "area": "carts",
+    "description": "Add a product (quantities accumulate; one line per product).",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "product",
+        "source": "body",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "quantity",
+        "source": "body",
+        "required": false,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/customer/cart/items/{id}/",
+    "area": "carts",
+    "description": "Set a line's quantity.",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "quantity",
+        "source": "body",
+        "required": false,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/customer/cart/items/{id}/",
+    "area": "carts",
+    "description": "Remove a line.",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/customer/profile/",
+    "area": "customers",
+    "description": "Your customer profile.",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/customer/profile/",
+    "area": "customers",
+    "description": "Your customer profile.",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "date_of_birth",
+        "source": "body",
+        "required": false,
+        "type": "date"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/inventory/items/",
+    "area": "inventory",
+    "description": "Stock levels, looked up by product id. PATCH changes only the low-stock threshold.",
+    "role": "ADMIN, or MANAGER with 'manage_inventory'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/inventory/items/{product_id}/",
+    "area": "inventory",
+    "description": "Stock levels, looked up by product id. PATCH changes only the low-stock threshold.",
+    "role": "ADMIN, or MANAGER with 'manage_inventory'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "product_id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/inventory/items/{product_id}/",
+    "area": "inventory",
+    "description": "Stock levels, looked up by product id. PATCH changes only the low-stock threshold.",
+    "role": "ADMIN, or MANAGER with 'manage_inventory'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "product_id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "low_stock_threshold",
+        "source": "body",
+        "required": false,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/inventory/items/{product_id}/add/",
+    "area": "inventory",
+    "description": "Receive stock.",
+    "role": "ADMIN, or MANAGER with 'manage_inventory'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "product_id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "quantity",
+        "source": "body",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "note",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/inventory/items/{product_id}/adjust/",
+    "area": "inventory",
+    "description": "Set stock to a physically counted quantity.",
+    "role": "ADMIN, or MANAGER with 'manage_inventory'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "product_id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "quantity",
+        "source": "body",
+        "required": true,
+        "type": "integer",
+        "description": "Counted stock on hand"
+      },
+      {
+        "name": "note",
+        "source": "body",
+        "required": true,
+        "type": "string",
+        "description": "Required for adjustments"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/inventory/items/{product_id}/reduce/",
+    "area": "inventory",
+    "description": "Remove stock (waste, damage).",
+    "role": "ADMIN, or MANAGER with 'manage_inventory'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "product_id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "quantity",
+        "source": "body",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "note",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/inventory/items/low-stock/",
+    "area": "inventory",
+    "description": "Products at or below their threshold.",
+    "role": "ADMIN, or MANAGER with 'manage_inventory'",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/inventory/transactions/",
+    "area": "inventory",
+    "description": "Stock movement ledger.",
+    "role": "ADMIN, or MANAGER with 'manage_inventory'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "performed_by",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "product",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "transaction_type",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "ADD",
+          "ADJUST",
+          "CANCEL_RESTORE",
+          "REDUCE",
+          "RETURN_RESTORE",
+          "SALE"
+        ]
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/notifications/",
+    "area": "notifications",
+    "description": "Your own notifications only.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "is_read",
+        "source": "query",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "notification_type",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "ANNOUNCEMENT",
+          "APPLICATION",
+          "COMPLAINT",
+          "DELIVERY_FAILED",
+          "LOW_STOCK",
+          "MESSAGE",
+          "ORDER_PLACED",
+          "ORDER_STATUS",
+          "PAYMENT",
+          "RIDER_ASSIGNMENT"
+        ]
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/notifications/{id}/",
+    "area": "notifications",
+    "description": "Your own notifications only.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/notifications/{id}/read/",
+    "area": "notifications",
+    "description": "Mark one notification read.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/notifications/read-all/",
+    "area": "notifications",
+    "description": "Mark every notification read.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/notifications/unread-count/",
+    "area": "notifications",
+    "description": "Number of unread notifications.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/orders/",
+    "area": "orders",
+    "description": "Your own orders.",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "created_after",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      },
+      {
+        "name": "created_before",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      },
+      {
+        "name": "customer",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "CANCELLED_BY_ADMIN",
+          "CANCELLED_BY_CUSTOMER",
+          "CANCELLED_BY_RESTAURANT",
+          "CONFIRMED",
+          "CUSTOMER_REFUSED",
+          "CUSTOMER_UNAVAILABLE",
+          "DELIVERED",
+          "DELIVERY_FAILED",
+          "ON_THE_WAY",
+          "PENDING",
+          "PICKED_UP",
+          "PREPARING",
+          "READY_FOR_PICKUP",
+          "REJECTED",
+          "RETURNED_TO_RESTAURANT",
+          "RETURNING_TO_RESTAURANT",
+          "RIDER_ASSIGNED"
+        ]
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/orders/",
+    "area": "orders",
+    "description": "Check out the cart (Cash on Delivery). Repeating a key returns the same order with 200.",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "Idempotency-Key",
+        "source": "header",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "address_id",
+        "source": "body",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "note",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "expected_total",
+        "source": "body",
+        "required": false,
+        "type": "decimal"
+      },
+      {
+        "name": "expected_items",
+        "source": "body",
+        "required": false,
+        "type": "object"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/orders/{order_number}/",
+    "area": "orders",
+    "description": "Your own orders.",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/orders/{order_number}/cancel/",
+    "area": "orders",
+    "description": "Cancel while PENDING or CONFIRMED.",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/orders/{order_number}/messages/",
+    "area": "deliveries",
+    "description": "Conversation for an order.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/orders/{order_number}/messages/",
+    "area": "deliveries",
+    "description": "Send a message (customer or rider, while the delivery is active).",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "body",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/orders/{order_number}/reorder/",
+    "area": "orders",
+    "description": "Review an old order at current prices and add available quantities to the cart.",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/orders/{order_number}/reorder/",
+    "area": "orders",
+    "description": "Review an old order at current prices and add available quantities to the cart.",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "quote",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/orders/{order_number}/tracking/",
+    "area": "deliveries",
+    "description": "Order status, plus rider position and ETA when you are allowed to see them.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/payments/",
+    "area": "payments",
+    "description": "Customers: own payments. Riders: their deliveries' payments. Staff: all (manage_payments).",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "collected_by",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "ADJUSTED",
+          "COLLECTED",
+          "FAILED",
+          "PENDING",
+          "REFUNDED",
+          "VERIFIED"
+        ]
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/payments/{id}/",
+    "area": "payments",
+    "description": "Customers: own payments. Riders: their deliveries' payments. Staff: all (manage_payments).",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/payments/{id}/collect/",
+    "area": "payments",
+    "description": "Rider confirms the cash received.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "amount",
+        "source": "body",
+        "required": true,
+        "type": "decimal"
+      },
+      {
+        "name": "note",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/payments/{id}/refund/",
+    "area": "payments",
+    "description": "Record a full or partial cash refund.",
+    "role": "ADMIN, or MANAGER with 'manage_payments'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "amount",
+        "source": "body",
+        "required": true,
+        "type": "decimal"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/payments/{id}/verify/",
+    "area": "payments",
+    "description": "Staff reconcile handed-over cash.",
+    "role": "ADMIN, or MANAGER with 'manage_payments'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "amount_received",
+        "source": "body",
+        "required": true,
+        "type": "decimal"
+      },
+      {
+        "name": "note",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/reports/complaints/",
+    "area": "reports",
+    "description": "Complaints by status and category.",
+    "role": "ADMIN, or MANAGER with 'view_reports'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "end",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      },
+      {
+        "name": "start",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/reports/customers/",
+    "area": "reports",
+    "description": "Aggregate customer and repeat-order activity.",
+    "role": "ADMIN, or MANAGER with 'view_reports'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "end",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      },
+      {
+        "name": "start",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/reports/failed-deliveries/",
+    "area": "reports",
+    "description": "Failed deliveries by reason and food disposition.",
+    "role": "ADMIN, or MANAGER with 'view_reports'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "end",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      },
+      {
+        "name": "start",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/reports/inventory/",
+    "area": "reports",
+    "description": "Stock movements by product and type.",
+    "role": "ADMIN, or MANAGER with 'view_reports'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "end",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      },
+      {
+        "name": "start",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/reports/low-stock/",
+    "area": "reports",
+    "description": "Products at or below threshold.",
+    "role": "ADMIN, or MANAGER with 'view_reports'",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/reports/operations/",
+    "area": "reports",
+    "description": "Dashboard totals for the current staff member's grants.",
+    "role": "ADMIN or MANAGER",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/reports/orders/",
+    "area": "reports",
+    "description": "Order counts by status for the selected dates.",
+    "role": "ADMIN, or MANAGER with 'view_reports'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "end",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      },
+      {
+        "name": "start",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/reports/products/",
+    "area": "reports",
+    "description": "Units and revenue per product.",
+    "role": "ADMIN, or MANAGER with 'view_reports'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "end",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      },
+      {
+        "name": "start",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/reports/reconciliation/",
+    "area": "reports",
+    "description": "Cash due, collected, verified and still held by riders.",
+    "role": "ADMIN, or MANAGER with 'manage_payments'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "end",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      },
+      {
+        "name": "start",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/reports/riders/",
+    "area": "reports",
+    "description": "Per-rider performance.",
+    "role": "ADMIN, or MANAGER with 'view_reports'",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/reports/sales/",
+    "area": "reports",
+    "description": "Daily, weekly or monthly sales.",
+    "role": "ADMIN, or MANAGER with 'view_reports'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "end",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      },
+      {
+        "name": "period",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "daily",
+          "weekly",
+          "monthly"
+        ]
+      },
+      {
+        "name": "start",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/reports/summary/",
+    "area": "reports",
+    "description": "User totals, order totals and delivered sales.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "end",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      },
+      {
+        "name": "start",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/restaurant/",
+    "area": "restaurant",
+    "description": "Public information about the restaurant.",
+    "role": "Public",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/restaurant/delivery-area/",
+    "area": "restaurant",
+    "description": "Check a pin before checkout without saving an address.",
+    "role": "Public",
+    "upload": false,
+    "fields": [
+      {
+        "name": "latitude",
+        "source": "body",
+        "required": true,
+        "type": "decimal"
+      },
+      {
+        "name": "longitude",
+        "source": "body",
+        "required": true,
+        "type": "decimal"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/restaurant/settings/",
+    "area": "restaurant",
+    "description": "All system settings.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/restaurant/settings/",
+    "area": "restaurant",
+    "description": "Change system settings.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "name",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "opening_time",
+        "source": "body",
+        "required": false,
+        "type": "time"
+      },
+      {
+        "name": "closing_time",
+        "source": "body",
+        "required": false,
+        "type": "time"
+      },
+      {
+        "name": "phone",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "email",
+        "source": "body",
+        "required": false,
+        "type": "email"
+      },
+      {
+        "name": "address",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "latitude",
+        "source": "body",
+        "required": false,
+        "type": "decimal"
+      },
+      {
+        "name": "longitude",
+        "source": "body",
+        "required": false,
+        "type": "decimal"
+      },
+      {
+        "name": "delivery_radius_km",
+        "source": "body",
+        "required": false,
+        "type": "decimal"
+      },
+      {
+        "name": "currency",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "delivery_fee",
+        "source": "body",
+        "required": false,
+        "type": "decimal"
+      },
+      {
+        "name": "free_delivery_threshold",
+        "source": "body",
+        "required": false,
+        "type": "decimal"
+      },
+      {
+        "name": "minimum_order_amount",
+        "source": "body",
+        "required": false,
+        "type": "decimal"
+      },
+      {
+        "name": "rider_fee_per_delivery",
+        "source": "body",
+        "required": false,
+        "type": "decimal"
+      },
+      {
+        "name": "is_accepting_orders",
+        "source": "body",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "rider_openings",
+        "source": "body",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "max_active_deliveries_per_rider",
+        "source": "body",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "min_contact_attempts",
+        "source": "body",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "return_wait_minutes",
+        "source": "body",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "charge_fee_on_customer_fault",
+        "source": "body",
+        "required": false,
+        "type": "boolean"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/reviews/",
+    "area": "reviews",
+    "description": "Public product reviews; customers review delivered items; admins moderate.",
+    "role": "Public",
+    "upload": false,
+    "fields": [
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "product",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "rating",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/reviews/",
+    "area": "reviews",
+    "description": "Review a product from a delivered order (once per order).",
+    "role": "CUSTOMER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "product",
+        "source": "body",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "rating",
+        "source": "body",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "comment",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/reviews/{id}/moderate/",
+    "area": "reviews",
+    "description": "Hide or show a review.",
+    "role": "ADMIN",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "is_visible",
+        "source": "body",
+        "required": true,
+        "type": "boolean"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/rider/application/",
+    "area": "riders",
+    "description": "Your application, its status and history.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/rider/application/",
+    "area": "riders",
+    "description": "Submit or resubmit your application with documents.",
+    "role": "RIDER",
+    "upload": true,
+    "fields": [
+      {
+        "name": "full_name",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "email",
+        "source": "body",
+        "required": true,
+        "type": "email"
+      },
+      {
+        "name": "address",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "cnic",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "vehicle_type",
+        "source": "body",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "MOTORCYCLE",
+          "BICYCLE",
+          "CAR"
+        ],
+        "description": "* `MOTORCYCLE` - Motorcycle\n* `BICYCLE` - Bicycle\n* `CAR` - Car"
+      },
+      {
+        "name": "vehicle_number",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "cnic_front",
+        "source": "body",
+        "required": false,
+        "type": "binary"
+      },
+      {
+        "name": "cnic_back",
+        "source": "body",
+        "required": false,
+        "type": "binary"
+      },
+      {
+        "name": "photo",
+        "source": "body",
+        "required": false,
+        "type": "binary"
+      },
+      {
+        "name": "driving_licence",
+        "source": "body",
+        "required": false,
+        "type": "binary"
+      },
+      {
+        "name": "vehicle_registration",
+        "source": "body",
+        "required": false,
+        "type": "binary"
+      },
+      {
+        "name": "other",
+        "source": "body",
+        "required": false,
+        "type": "binary"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/rider/application/documents/",
+    "area": "riders",
+    "description": "Add or replace one document while the application is open.",
+    "role": "RIDER",
+    "upload": true,
+    "fields": [
+      {
+        "name": "doc_type",
+        "source": "body",
+        "required": true,
+        "type": "string",
+        "choices": [
+          "CNIC_FRONT",
+          "CNIC_BACK",
+          "DRIVING_LICENCE",
+          "PHOTO",
+          "VEHICLE_REGISTRATION",
+          "OTHER"
+        ],
+        "description": "* `CNIC_FRONT` - Cnic Front\n* `CNIC_BACK` - Cnic Back\n* `DRIVING_LICENCE` - Driving Licence\n* `PHOTO` - Photo\n* `VEHICLE_REGISTRATION` - Vehicle Registration\n* `OTHER` - Other"
+      },
+      {
+        "name": "file",
+        "source": "body",
+        "required": true,
+        "type": "binary"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/rider/availability/",
+    "area": "riders",
+    "description": "Go online or offline.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "online",
+        "source": "body",
+        "required": true,
+        "type": "boolean"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/rider/deliveries/",
+    "area": "deliveries",
+    "description": "Your assigned deliveries and history.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "ACCEPTED",
+          "ASSIGNED",
+          "CANCELLED",
+          "DELIVERED",
+          "FAILED",
+          "ON_THE_WAY",
+          "PICKED_UP",
+          "RETURNED",
+          "RETURNING",
+          "UNASSIGNED"
+        ]
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/rider/deliveries/{id}/",
+    "area": "deliveries",
+    "description": "Your assigned deliveries and history.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/rider/deliveries/{id}/accept/",
+    "area": "deliveries",
+    "description": "Accept the assignment.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/rider/deliveries/{id}/arrive/",
+    "area": "deliveries",
+    "description": "Mark arrival at the address.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/rider/deliveries/{id}/complete/",
+    "area": "deliveries",
+    "description": "Confirm delivery with the customer's 6-digit code.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "code",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/rider/deliveries/{id}/contact-attempts/",
+    "area": "deliveries",
+    "description": "Log a call/SMS/doorbell attempt.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "method",
+        "source": "body",
+        "required": true,
+        "type": "string",
+        "choices": [
+          "CALL",
+          "SMS",
+          "IN_APP",
+          "DOORBELL"
+        ],
+        "description": "* `CALL` - Call\n* `SMS` - Sms\n* `IN_APP` - In App\n* `DOORBELL` - Doorbell"
+      },
+      {
+        "name": "outcome",
+        "source": "body",
+        "required": true,
+        "type": "string",
+        "choices": [
+          "NO_ANSWER",
+          "UNREACHABLE",
+          "ANSWERED"
+        ],
+        "description": "* `NO_ANSWER` - No Answer\n* `UNREACHABLE` - Unreachable\n* `ANSWERED` - Answered"
+      },
+      {
+        "name": "note",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/rider/deliveries/{id}/fail/",
+    "area": "deliveries",
+    "description": "Report a failed delivery (evidence rules apply).",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": true,
+        "type": "string",
+        "choices": [
+          "NO_ANSWER",
+          "CUSTOMER_UNAVAILABLE",
+          "CUSTOMER_REFUSED",
+          "INCORRECT_ADDRESS",
+          "CANNOT_LOCATE",
+          "OTHER"
+        ],
+        "description": "* `NO_ANSWER` - No Answer\n* `CUSTOMER_UNAVAILABLE` - Customer Unavailable\n* `CUSTOMER_REFUSED` - Customer Refused\n* `INCORRECT_ADDRESS` - Incorrect Address\n* `CANNOT_LOCATE` - Cannot Locate\n* `OTHER` - Other"
+      },
+      {
+        "name": "notes",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/rider/deliveries/{id}/location/",
+    "area": "deliveries",
+    "description": "HTTP fallback for sharing GPS when the WebSocket is down.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "latitude",
+        "source": "body",
+        "required": true,
+        "type": "double"
+      },
+      {
+        "name": "longitude",
+        "source": "body",
+        "required": true,
+        "type": "double"
+      },
+      {
+        "name": "accuracy",
+        "source": "body",
+        "required": true,
+        "type": "double",
+        "description": "Metres"
+      },
+      {
+        "name": "recorded_at",
+        "source": "body",
+        "required": false,
+        "type": "date-time",
+        "description": "Device fix time"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/rider/deliveries/{id}/pick-up/",
+    "area": "deliveries",
+    "description": "Collect the food.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/rider/deliveries/{id}/reject/",
+    "area": "deliveries",
+    "description": "Decline before accepting; the order returns to the dispatch queue.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/rider/deliveries/{id}/returned/",
+    "area": "deliveries",
+    "description": "Confirm you are back at the restaurant with the food.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/rider/deliveries/{id}/start/",
+    "area": "deliveries",
+    "description": "Leave for the customer (ON_THE_WAY).",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/rider/deliveries/{id}/start-return/",
+    "area": "deliveries",
+    "description": "Head back (after a refusal, or when the review window has passed).",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/rider/documents/{id}/",
+    "area": "riders",
+    "description": "Download one identity document.",
+    "role": "Any authenticated user",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": true
+  },
+  {
+    "method": "GET",
+    "path": "/rider/earnings/",
+    "area": "riders",
+    "description": "Your earnings (flat fee per completed or returned delivery).",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/rider/openings/",
+    "area": "riders",
+    "description": "Public hiring availability. Admins and managers with assign_riders update the number.",
+    "role": "Public read; write: ADMIN, or MANAGER with 'assign_riders'",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/rider/openings/",
+    "area": "riders",
+    "description": "Public hiring availability. Admins and managers with assign_riders update the number.",
+    "role": "Public read; write: ADMIN, or MANAGER with 'assign_riders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "openings",
+        "source": "body",
+        "required": false,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/rider/performance/",
+    "area": "riders",
+    "description": "Your delivery performance.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/rider/profile/",
+    "area": "riders",
+    "description": "Your rider profile.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "PATCH",
+    "path": "/rider/profile/",
+    "area": "riders",
+    "description": "Your rider profile.",
+    "role": "RIDER",
+    "upload": false,
+    "fields": [
+      {
+        "name": "vehicle_type",
+        "source": "body",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "MOTORCYCLE",
+          "BICYCLE",
+          "CAR"
+        ],
+        "description": "* `MOTORCYCLE` - Motorcycle\n* `BICYCLE` - Bicycle\n* `CAR` - Car"
+      },
+      {
+        "name": "vehicle_number",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/staff/deliveries/",
+    "area": "deliveries",
+    "description": "All deliveries; `active` lists live ones with the rider's latest position.",
+    "role": "ADMIN, or MANAGER with 'manage_orders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "ACCEPTED",
+          "ASSIGNED",
+          "CANCELLED",
+          "DELIVERED",
+          "FAILED",
+          "ON_THE_WAY",
+          "PICKED_UP",
+          "RETURNED",
+          "RETURNING",
+          "UNASSIGNED"
+        ]
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/staff/deliveries/{id}/",
+    "area": "deliveries",
+    "description": "All deliveries; `active` lists live ones with the rider's latest position.",
+    "role": "ADMIN, or MANAGER with 'manage_orders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/staff/deliveries/{id}/abort/",
+    "area": "deliveries",
+    "description": "Stop a picked-up delivery and recall the rider.",
+    "role": "ADMIN, or MANAGER with 'manage_orders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "notes",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/staff/deliveries/{id}/confirm-return/",
+    "area": "deliveries",
+    "description": "Receive returned food; record condition and disposition.",
+    "role": "ADMIN, or MANAGER with 'manage_orders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "food_condition",
+        "source": "body",
+        "required": true,
+        "type": "string",
+        "choices": [
+          "INTACT",
+          "DAMAGED",
+          "SPOILED"
+        ],
+        "description": "* `INTACT` - Intact\n* `DAMAGED` - Damaged\n* `SPOILED` - Spoiled"
+      },
+      {
+        "name": "disposition",
+        "source": "body",
+        "required": true,
+        "type": "string",
+        "choices": [
+          "RESTOCK",
+          "DISCARD"
+        ],
+        "description": "* `RESTOCK` - Restock\n* `DISCARD` - Discard"
+      },
+      {
+        "name": "resolution",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/staff/deliveries/{id}/decide/",
+    "area": "deliveries",
+    "description": "Review a failed delivery: RETRY or RETURN.",
+    "role": "ADMIN, or MANAGER with 'manage_orders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "decision",
+        "source": "body",
+        "required": true,
+        "type": "string",
+        "choices": [
+          "RETRY",
+          "RETURN"
+        ],
+        "description": "* `RETRY` - Retry\n* `RETURN` - Return"
+      },
+      {
+        "name": "notes",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/staff/deliveries/{id}/override-complete/",
+    "area": "deliveries",
+    "description": "Confirm delivery without the code (audited).",
+    "role": "ADMIN, or MANAGER with 'manage_orders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "id",
+        "source": "path",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/staff/deliveries/active/",
+    "area": "deliveries",
+    "description": "Live map data for all active deliveries and riders.",
+    "role": "ADMIN, or MANAGER with 'view_tracking'",
+    "upload": false,
+    "fields": [],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/staff/failed-deliveries/",
+    "area": "deliveries",
+    "description": "Failed delivery reports.",
+    "role": "ADMIN, or MANAGER with 'manage_orders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "customer",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "decision",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "PENDING",
+          "RETRY",
+          "RETURN"
+        ]
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "CANNOT_LOCATE",
+          "CUSTOMER_REFUSED",
+          "CUSTOMER_UNAVAILABLE",
+          "INCORRECT_ADDRESS",
+          "NO_ANSWER",
+          "OTHER",
+          "RESTAURANT_ABORTED"
+        ]
+      },
+      {
+        "name": "rider",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/staff/orders/",
+    "area": "orders",
+    "description": "All orders (kitchen and dispatch).",
+    "role": "ADMIN, or MANAGER with 'manage_orders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "created_after",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      },
+      {
+        "name": "created_before",
+        "source": "query",
+        "required": false,
+        "type": "date"
+      },
+      {
+        "name": "customer",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "ordering",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "search",
+        "source": "query",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "source": "query",
+        "required": false,
+        "type": "string",
+        "choices": [
+          "CANCELLED_BY_ADMIN",
+          "CANCELLED_BY_CUSTOMER",
+          "CANCELLED_BY_RESTAURANT",
+          "CONFIRMED",
+          "CUSTOMER_REFUSED",
+          "CUSTOMER_UNAVAILABLE",
+          "DELIVERED",
+          "DELIVERY_FAILED",
+          "ON_THE_WAY",
+          "PENDING",
+          "PICKED_UP",
+          "PREPARING",
+          "READY_FOR_PICKUP",
+          "REJECTED",
+          "RETURNED_TO_RESTAURANT",
+          "RETURNING_TO_RESTAURANT",
+          "RIDER_ASSIGNED"
+        ]
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/staff/orders/{order_number}/",
+    "area": "orders",
+    "description": "All orders (kitchen and dispatch).",
+    "role": "ADMIN, or MANAGER with 'manage_orders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/staff/orders/{order_number}/assign/",
+    "area": "orders",
+    "description": "Assign or reassign a rider (before pickup).",
+    "role": "ADMIN, or MANAGER with 'assign_riders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "rider_id",
+        "source": "body",
+        "required": true,
+        "type": "integer",
+        "description": "User id of an approved, online rider"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/staff/orders/{order_number}/cancel/",
+    "area": "orders",
+    "description": "Cancel before pickup. Status records whether a manager or an admin cancelled.",
+    "role": "ADMIN, or MANAGER with 'manage_orders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "notes",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/staff/orders/{order_number}/confirm/",
+    "area": "orders",
+    "description": "PENDING -> CONFIRMED.",
+    "role": "ADMIN, or MANAGER with 'manage_orders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "notes",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/staff/orders/{order_number}/prepare/",
+    "area": "orders",
+    "description": "CONFIRMED -> PREPARING.",
+    "role": "ADMIN, or MANAGER with 'manage_orders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "notes",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/staff/orders/{order_number}/ready/",
+    "area": "orders",
+    "description": "PREPARING -> READY_FOR_PICKUP.",
+    "role": "ADMIN, or MANAGER with 'manage_orders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "notes",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "POST",
+    "path": "/staff/orders/{order_number}/reject/",
+    "area": "orders",
+    "description": "Reject a PENDING order (reason required).",
+    "role": "ADMIN, or MANAGER with 'manage_orders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "order_number",
+        "source": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "reason",
+        "source": "body",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "notes",
+        "source": "body",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/staff/riders/available/",
+    "area": "riders",
+    "description": "Approved, online riders with spare capacity.",
+    "role": "ADMIN, or MANAGER with 'assign_riders'",
+    "upload": false,
+    "fields": [
+      {
+        "name": "page",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      },
+      {
+        "name": "page_size",
+        "source": "query",
+        "required": false,
+        "type": "integer"
+      }
+    ],
+    "download": false
+  },
+  {
+    "method": "GET",
+    "path": "/staff/riders/hiring-queue/",
+    "area": "riders",
+    "description": "Application counts for staff scheduling without exposing applicants' details.",
+    "role": "ADMIN, or MANAGER with 'assign_riders'",
+    "upload": false,
+    "fields": [],
+    "download": false
+  }
+]

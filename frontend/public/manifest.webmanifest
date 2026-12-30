@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Happetite",
+  "short_name": "Happetite",
+  "description": "Order from the Happetite kitchen and track your delivery.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F1F4FF",
+  "theme_color": "#161F40",
+  "categories": ["food", "shopping"],
+  "icons": [
+    { "src": "app-icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "app-icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "app-icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Browse menu", "url": "menu" },
+    { "name": "Track an order", "url": "orders" }
+  ]
+}

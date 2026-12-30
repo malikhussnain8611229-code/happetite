@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Happetite</string>
+    <color name="chrome">#161F40</color>
+    <color name="icon_background">#F1F4FF</color>
+</resources>

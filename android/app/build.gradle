@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+def site = providers.gradleProperty('happetiteUrl').orElse('https://happetite.example.com/').get()
+def origin = URI.create(site)
+if (origin.scheme != 'https' || !origin.host || origin.userInfo || origin.port != -1 ||
+        (origin.path && origin.path != '/') || origin.rawQuery != null || origin.rawFragment != null) {
+    throw new GradleException('happetiteUrl must be a public HTTPS origin, for example https://your-domain.com/.')
+}
+def pendingHost = origin.host == 'happetite.example.com'
+def appId = providers.gradleProperty('happetiteAppId').orElse('com.happetite.ordering').get()
+def releaseCode = providers.gradleProperty('happetiteVersionCode').orElse('1').get().toInteger()
+
+android {
+    namespace 'com.happetite.ordering'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId appId
+        minSdk 24
+        targetSdk 36
+        versionCode releaseCode
+        versionName providers.gradleProperty('happetiteVersionName').orElse('1.0.0').get()
+        manifestPlaceholders = [siteHost: origin.host, siteUrl: "https://${origin.host}/".toString()]
+        def statements = groovy.json.JsonOutput.toJson([[
+            relation: ['delegate_permission/common.handle_all_urls'],
+            target: [namespace: 'web', site: "https://${origin.host}".toString()]
+        ]])
+        resValue 'string', 'asset_statements', statements.replace('"', '\\"')
+    }
+}
+
+def checkReleaseHost = tasks.register('checkReleaseHost') {
+    doLast {
+        if (pendingHost) {
+            throw new GradleException('Set -PhappetiteUrl=https://YOUR_PUBLIC_SITE/ before creating a release.')
+        }
+    }
+}
+tasks.matching { it.name == 'preReleaseBuild' }.configureEach {
+    dependsOn(checkReleaseHost)
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.7.4'
+}
